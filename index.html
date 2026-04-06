@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team Barber® — Reserva tu hora</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --green:  #1e4635;
+  --green2: #29573f;
+  --green3: #163326;
+  --gold:   #c9a96e;
+  --gold2:  #e8c98a;
+  --dark:   #0d0d0d;
+  --dark2:  #111;
+  --dark3:  #181818;
+  --white:  #f5f4f0;
+  --gray:   #999;
+  --border: rgba(255,255,255,0.07);
+  --font:   'Plus Jakarta Sans', system-ui, sans-serif;
+  --mono:   'IBM Plex Mono', monospace;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--font); background: var(--dark); color: var(--white); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+/* NAV */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 58px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; background: rgba(13,13,13,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+.nav-logo { display: flex; align-items: center; gap: 10px; }
+.logo-circle { width: 34px; height: 34px; border-radius: 50%; background: var(--green); border: 1.5px solid var(--gold); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
+.logo-circle span { font-weight: 900; font-size: 7px; color: var(--white); letter-spacing: 0.05em; }
+.logo-circle span.big { font-size: 9px; }
+.nav-name { font-weight: 800; font-size: 15px; letter-spacing: -0.01em; color: var(--white); }
+.nav-name em { color: var(--gold); font-style: normal; }
+.nav-links { display: flex; gap: 2px; }
+.nav-links a { font-size: 12px; font-weight: 500; color: var(--gray); text-decoration: none; padding: 5px 10px; border-radius: 6px; transition: color 0.15s; }
+.nav-links a:hover { color: var(--white); }
+.nav-btn { background: var(--green); border: 1px solid var(--gold); color: var(--gold); font-size: 12px; font-weight: 700; padding: 7px 16px; border-radius: 8px; text-decoration: none; transition: background 0.15s; white-space: nowrap; }
+.nav-btn:hover { background: var(--green2); }
+
+/* HERO */
+.hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 80px 24px 60px; position: relative; overflow: hidden; text-align: center; }
+.hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 40%, rgba(30,70,53,0.35), transparent 70%); pointer-events: none; }
+.hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(201,169,110,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(201,169,110,0.04) 1px, transparent 1px); background-size: 60px 60px; pointer-events: none; }
+.hero-inner { position: relative; z-index: 1; max-width: 600px; }
+.hero-badge { display: inline-flex; align-items: center; gap: 7px; background: rgba(30,70,53,0.4); border: 1px solid rgba(201,169,110,0.25); border-radius: 100px; padding: 5px 14px 5px 10px; margin-bottom: 32px; font-family: var(--mono); font-size: 11px; color: var(--gold); letter-spacing: 0.06em; }
+.hero-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+.hero h1 { font-weight: 900; font-size: clamp(42px, 10vw, 80px); letter-spacing: -0.04em; line-height: 0.95; color: var(--white); margin-bottom: 8px; }
+.hero h1 em { display: block; color: var(--gold); font-style: normal; }
+.hero-sub { font-family: var(--mono); font-size: 12px; color: var(--gold); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 20px; }
+.hero-desc { font-size: 15px; color: var(--gray); line-height: 1.7; margin-bottom: 36px; max-width: 420px; margin-left: auto; margin-right: auto; }
+.hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn-primary { display: inline-flex; align-items: center; gap: 8px; padding: 13px 28px; background: var(--green); border: 1px solid var(--gold); color: var(--gold); font-weight: 700; font-size: 14px; border-radius: 10px; text-decoration: none; transition: background 0.15s; }
+.btn-primary:hover { background: var(--green2); }
+.btn-ghost { display: inline-flex; align-items: center; gap: 8px; padding: 13px 28px; background: transparent; border: 1px solid var(--border); color: var(--gray); font-weight: 600; font-size: 14px; border-radius: 10px; text-decoration: none; transition: border-color 0.15s, color 0.15s; }
+.btn-ghost:hover { border-color: rgba(255,255,255,0.2); color: var(--white); }
+.hero-stats { display: flex; gap: 32px; justify-content: center; margin-top: 52px; padding-top: 36px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+.stat { text-align: center; }
+.stat-n { font-weight: 900; font-size: 32px; letter-spacing: -0.03em; color: var(--white); }
+.stat-l { font-size: 11px; color: var(--gray); margin-top: 2px; }
+
+/* SERVICIOS */
+.section { padding: 80px 24px; }
+.section-inner { max-width: 900px; margin: 0 auto; }
+.eyebrow { font-family: var(--mono); font-size: 10px; color: var(--gold); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.eyebrow::before { content: ''; display: inline-block; width: 16px; height: 1px; background: var(--gold); }
+h2.sec { font-weight: 800; font-size: clamp(26px, 4vw, 40px); letter-spacing: -0.03em; color: var(--white); margin-bottom: 40px; }
+.svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--border); border-radius: 16px; overflow: hidden; border: 1px solid var(--border); }
+.svc-card { background: var(--dark2); padding: 24px 20px; display: flex; flex-direction: column; transition: background 0.15s; position: relative; }
+.svc-card:hover { background: var(--dark3); }
+.svc-card::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: linear-gradient(90deg, var(--green), var(--gold)); transition: width 0.3s; }
+.svc-card:hover::after { width: 100%; }
+.svc-icon { font-size: 22px; margin-bottom: 12px; }
+.svc-name { font-weight: 700; font-size: 15px; color: var(--white); margin-bottom: 4px; letter-spacing: -0.01em; }
+.svc-detail { font-size: 12px; color: var(--gray); margin-bottom: 14px; line-height: 1.5; flex: 1; }
+.svc-foot { display: flex; justify-content: space-between; align-items: center; }
+.svc-time { font-family: var(--mono); font-size: 11px; color: var(--green2); }
+.svc-price { font-weight: 800; font-size: 16px; color: var(--gold); }
+
+/* BARBEROS */
+.barbers { padding: 0 24px 80px; }
+.barbers-inner { max-width: 900px; margin: 0 auto; }
+.barber-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.barber-card { background: var(--dark2); border: 1px solid var(--border); border-radius: 16px; padding: 24px 20px; text-align: center; transition: border-color 0.15s; }
+.barber-card:hover { border-color: rgba(201,169,110,0.3); }
+.barber-avatar { width: 64px; height: 64px; border-radius: 50%; background: var(--green); border: 2px solid var(--gold); display: flex; align-items: center; justify-content: center; font-size: 26px; margin: 0 auto 14px; }
+.barber-name { font-weight: 700; font-size: 16px; color: var(--white); margin-bottom: 4px; letter-spacing: -0.01em; }
+.barber-spec { font-size: 12px; color: var(--gold); margin-bottom: 10px; }
+.barber-stars { font-size: 11px; color: var(--gray); }
+
+/* TESTIMONIOS */
+.testimonios { background: var(--dark2); padding: 80px 24px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.testimonios-inner { max-width: 900px; margin: 0 auto; }
+.testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 0; }
+.testi-card { background: var(--dark3); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+.testi-stars { color: var(--gold); font-size: 13px; margin-bottom: 10px; }
+.testi-text { font-size: 13px; color: var(--gray); line-height: 1.6; margin-bottom: 14px; font-style: italic; }
+.testi-author { font-size: 12px; font-weight: 700; color: var(--white); }
+.testi-service { font-size: 11px; color: var(--gold); }
+
+/* RESERVA */
+.reserva { padding: 80px 24px; }
+.reserva-inner { max-width: 700px; margin: 0 auto; }
+.steps-bar { display: flex; gap: 0; margin-bottom: 40px; background: var(--dark2); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.step-tab { flex: 1; padding: 12px 8px; text-align: center; font-family: var(--mono); font-size: 10px; color: var(--gray); letter-spacing: 0.05em; transition: background 0.2s, color 0.2s; cursor: default; }
+.step-tab.active { background: var(--green); color: var(--gold); font-weight: 500; }
+.step-tab.done { color: var(--gold); }
+.step-panel { display: none; }
+.step-panel.active { display: block; animation: fadeIn 0.25s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.svc-pick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.svc-pick { background: var(--dark2); border: 1.5px solid var(--border); border-radius: 12px; padding: 16px; cursor: pointer; transition: border-color 0.15s, background 0.15s; display: flex; align-items: center; gap: 12px; }
+.svc-pick:hover { border-color: rgba(201,169,110,0.3); }
+.svc-pick.selected { border-color: var(--gold); background: rgba(30,70,53,0.3); }
+.svc-pick-icon { font-size: 20px; }
+.svc-pick-name { font-size: 13px; font-weight: 700; color: var(--white); }
+.svc-pick-info { font-size: 11px; color: var(--gray); margin-top: 2px; }
+.svc-pick-price { font-weight: 800; font-size: 14px; color: var(--gold); margin-left: auto; white-space: nowrap; }
+.barber-pick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.barber-pick { background: var(--dark2); border: 1.5px solid var(--border); border-radius: 12px; padding: 16px; cursor: pointer; transition: border-color 0.15s; display: flex; align-items: center; gap: 12px; }
+.barber-pick:hover { border-color: rgba(201,169,110,0.3); }
+.barber-pick.selected { border-color: var(--gold); background: rgba(30,70,53,0.3); }
+.barber-av { width: 40px; height: 40px; border-radius: 50%; background: var(--green); border: 1.5px solid rgba(201,169,110,0.4); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.barber-pick-name { font-size: 13px; font-weight: 700; color: var(--white); }
+.barber-pick-spec { font-size: 11px; color: var(--gold); margin-top: 2px; }
+.barber-pick-stars { font-size: 11px; color: var(--gray); margin-top: 2px; }
+.cal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.cal-month { font-weight: 700; font-size: 15px; color: var(--white); }
+.cal-nav { background: none; border: 1px solid var(--border); color: var(--gray); width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-size: 14px; transition: border-color 0.15s, color 0.15s; }
+.cal-nav:hover { border-color: var(--gold); color: var(--gold); }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 20px; }
+.cal-day-head { text-align: center; font-family: var(--mono); font-size: 10px; color: var(--gray); padding: 4px 0; }
+.cal-day { text-align: center; padding: 8px 4px; border-radius: 8px; font-size: 13px; font-weight: 500; cursor: pointer; transition: background 0.15s, color 0.15s; color: var(--gray); }
+.cal-day.available { color: var(--white); }
+.cal-day.available:hover { background: rgba(201,169,110,0.15); color: var(--gold); }
+.cal-day.selected { background: var(--green); color: var(--gold); border: 1px solid var(--gold); }
+.cal-day.today { border: 1px solid rgba(201,169,110,0.3); color: var(--white); }
+.cal-day.disabled { opacity: 0.2; cursor: default; }
+.hours-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.hour-btn { background: var(--dark2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 6px; text-align: center; font-family: var(--mono); font-size: 12px; color: var(--gray); cursor: pointer; transition: border-color 0.15s, color 0.15s, background 0.15s; }
+.hour-btn:hover { border-color: rgba(201,169,110,0.4); color: var(--gold); }
+.hour-btn.selected { background: var(--green); border-color: var(--gold); color: var(--gold); font-weight: 500; }
+.form-fields { display: flex; flex-direction: column; gap: 14px; }
+.f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.f-field { display: flex; flex-direction: column; gap: 6px; }
+.f-field label { font-family: var(--mono); font-size: 10px; color: var(--gray); letter-spacing: 0.1em; text-transform: uppercase; }
+.f-field input, .f-field textarea { background: var(--dark2); border: 1px solid var(--border); border-radius: 8px; padding: 11px 14px; font-family: var(--font); font-size: 14px; color: var(--white); outline: none; transition: border-color 0.15s; width: 100%; }
+.f-field input::placeholder, .f-field textarea::placeholder { color: #444; }
+.f-field input:focus, .f-field textarea:focus { border-color: rgba(201,169,110,0.5); }
+.resumen-box { background: var(--dark2); border: 1px solid rgba(201,169,110,0.2); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+.resumen-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.resumen-row:last-child { border-bottom: none; font-weight: 700; color: var(--gold); }
+.resumen-key { color: var(--gray); }
+.resumen-val { color: var(--white); font-weight: 500; }
+.step-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border); }
+.btn-back { background: none; border: 1px solid var(--border); color: var(--gray); font-family: var(--font); font-size: 13px; font-weight: 600; padding: 10px 20px; border-radius: 8px; cursor: pointer; transition: border-color 0.15s, color 0.15s; }
+.btn-back:hover { border-color: rgba(255,255,255,0.2); color: var(--white); }
+.btn-next { background: var(--green); border: 1px solid var(--gold); color: var(--gold); font-family: var(--font); font-size: 14px; font-weight: 700; padding: 12px 28px; border-radius: 10px; cursor: pointer; transition: background 0.15s; }
+.btn-next:hover { background: var(--green2); }
+.btn-confirm { background: var(--gold); border: none; color: var(--dark); font-family: var(--font); font-size: 14px; font-weight: 700; padding: 14px 32px; border-radius: 10px; cursor: pointer; width: 100%; transition: background 0.15s; }
+.btn-confirm:hover { background: var(--gold2); }
+
+/* CONFIRMACIÓN */
+.confirm-box { text-align: center; padding: 40px 20px; }
+.confirm-icon { width: 72px; height: 72px; border-radius: 50%; background: var(--green); border: 2px solid var(--gold); display: flex; align-items: center; justify-content: center; font-size: 32px; margin: 0 auto 24px; }
+.confirm-box h3 { font-weight: 800; font-size: 26px; letter-spacing: -0.02em; color: var(--white); margin-bottom: 10px; }
+.confirm-box p { font-size: 14px; color: var(--gray); line-height: 1.6; margin-bottom: 6px; }
+.confirm-detail { background: var(--dark2); border: 1px solid rgba(201,169,110,0.2); border-radius: 12px; padding: 20px; margin: 20px auto; max-width: 380px; text-align: left; }
+.confirm-row { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.confirm-row:last-child { border-bottom: none; }
+.confirm-key { color: var(--gray); }
+.confirm-val { color: var(--white); font-weight: 500; }
+.confirm-note { background: rgba(30,70,53,0.3); border: 1px solid rgba(201,169,110,0.2); border-radius: 10px; padding: 14px 16px; margin: 16px auto; max-width: 380px; font-size: 13px; color: var(--gray); line-height: 1.6; }
+.confirm-note strong { color: var(--gold); }
+.btn-nueva { background: none; border: 1px solid var(--gold); color: var(--gold); font-family: var(--font); font-size: 13px; font-weight: 700; padding: 11px 24px; border-radius: 10px; cursor: pointer; margin-top: 8px; transition: background 0.15s; }
+.btn-nueva:hover { background: rgba(201,169,110,0.1); }
+
+/* UBICACION */
+.ubicacion { padding: 80px 24px; border-top: 1px solid var(--border); }
+.ubicacion-inner { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.ubi-info p { font-size: 14px; color: var(--gray); line-height: 1.7; margin-bottom: 20px; }
+.ubi-items { display: flex; flex-direction: column; gap: 12px; }
+.ubi-item { display: flex; gap: 12px; align-items: flex-start; }
+.ubi-ic { width: 36px; height: 36px; border-radius: 8px; background: rgba(30,70,53,0.4); border: 1px solid rgba(201,169,110,0.15); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.ubi-key { font-size: 11px; color: var(--gold); font-family: var(--mono); margin-bottom: 2px; }
+.ubi-val { font-size: 13px; color: var(--white); font-weight: 500; }
+.map-placeholder { background: var(--dark2); border: 1px solid var(--border); border-radius: 16px; aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 10px; }
+.map-placeholder span { font-size: 32px; }
+.map-placeholder p { font-size: 13px; color: var(--gray); text-align: center; }
+
+/* FOOTER */
+footer { background: #080808; border-top: 1px solid var(--border); padding: 28px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.footer-brand { display: flex; align-items: center; gap: 10px; }
+.footer-logo { width: 28px; height: 28px; border-radius: 50%; background: var(--green); border: 1px solid rgba(201,169,110,0.4); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 900; color: var(--white); }
+.footer-name { font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.4); }
+.footer-name em { color: rgba(201,169,110,0.5); font-style: normal; }
+footer p { font-family: var(--mono); font-size: 11px; color: #2a2a2a; }
+.wapi-credit { font-family: var(--mono); font-size: 10px; color: #2a2a2a; }
+.wapi-credit a { color: rgba(201,169,110,0.3); text-decoration: none; }
+
+/* RESPONSIVE */
+@media (max-width: 700px) {
+  nav { padding: 0 16px; }
+  .nav-links { display: none; }
+  .section, .barbers, .reserva, .ubicacion { padding: 60px 16px; }
+  .svc-grid, .barber-grid, .testi-grid { grid-template-columns: 1fr 1fr; }
+  .svc-pick-grid { grid-template-columns: 1fr; }
+  .barber-pick-grid { grid-template-columns: 1fr 1fr; }
+  .f-row { grid-template-columns: 1fr; }
+  .ubicacion-inner { grid-template-columns: 1fr; }
+  .hero-stats { gap: 20px; }
+  .steps-bar { font-size: 9px; }
+}
+@media (max-width: 480px) {
+  .svc-grid, .testi-grid { grid-template-columns: 1fr; }
+  .barber-grid { grid-template-columns: 1fr 1fr; }
+  .hours-grid { grid-template-columns: repeat(3, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-circle">
+      <span>TEAM</span>
+      <span class="big">BARBER</span>
+    </div>
+    <span class="nav-name">TEAM <em>BARBER</em><sup style="font-size:8px;color:var(--gold)">®</sup></span>
+  </div>
+  <div class="nav-links">
+    <a href="#servicios">Servicios</a>
+    <a href="#barberos">Equipo</a>
+    <a href="#testimonios">Reseñas</a>
+    <a href="#ubicacion">Ubicación</a>
+  </div>
+  <a href="#reservar" class="nav-btn">Reservar hora →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-badge"><div class="hero-dot"></div>Desde 2019 · Ñuñoa, Santiago</div>
+    <h1>Barber &<br><em>Men Culture.</em></h1>
+    <div class="hero-sub">Team Barber® · Barbería Premium</div>
+    <p class="hero-desc">Reserva tu hora online en 2 minutos. Sin llamadas, sin esperas. Confirmación inmediata.</p>
+    <div class="hero-btns">
+      <a href="#reservar" class="btn-primary">✂️ Reservar hora</a>
+      <a href="#servicios" class="btn-ghost">Ver servicios ↓</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-n">5+</div><div class="stat-l">Años de experiencia</div></div>
+      <div class="stat"><div class="stat-n">4.9★</div><div class="stat-l">Google reviews</div></div>
+      <div class="stat"><div class="stat-n">1.000+</div><div class="stat-l">Clientes atendidos</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="section" id="servicios">
+  <div class="section-inner">
+    <div class="eyebrow">Servicios</div>
+    <h2 class="sec">Lo que hacemos</h2>
+    <div class="svc-grid">
+      <div class="svc-card">
+        <div class="svc-icon">✂️</div>
+        <div class="svc-name">Corte Clásico</div>
+        <div class="svc-detail">Tijera y máquina · Incluye lavado · Acabado profesional</div>
+        <div class="svc-foot"><span class="svc-time">30 min</span><span class="svc-price">$8.000</span></div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">⚡</div>
+        <div class="svc-name">Fade / Degradado</div>
+        <div class="svc-detail">Técnica de alta precisión · Degradado limpio</div>
+        <div class="svc-foot"><span class="svc-time">45 min</span><span class="svc-price">$12.000</span></div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">🪒</div>
+        <div class="svc-name">Barba & Perfilado</div>
+        <div class="svc-detail">Diseño y definición · Con aceite de barba</div>
+        <div class="svc-foot"><span class="svc-time">30 min</span><span class="svc-price">$7.000</span></div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">✦</div>
+        <div class="svc-name">Cejas</div>
+        <div class="svc-detail">Perfilado y definición masculina</div>
+        <div class="svc-foot"><span class="svc-time">15 min</span><span class="svc-price">$4.000</span></div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">🗡️</div>
+        <div class="svc-name">Afeitado con Navaja</div>
+        <div class="svc-detail">Ritual completo · Toalla caliente · Aftershave</div>
+        <div class="svc-foot"><span class="svc-time">40 min</span><span class="svc-price">$14.000</span></div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">💆</div>
+        <div class="svc-name">Tratamiento Capilar</div>
+        <div class="svc-detail">Hidratación profunda · Masaje capilar</div>
+        <div class="svc-foot"><span class="svc-time">30 min</span><span class="svc-price">$10.000</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BARBEROS -->
+<section class="barbers" id="barberos">
+  <div class="barbers-inner">
+    <div class="eyebrow">El equipo</div>
+    <h2 class="sec">Tu barbero</h2>
+    <div class="barber-grid">
+      <div class="barber-card">
+        <div class="barber-avatar">💈</div>
+        <div class="barber-name">Miguel P.</div>
+        <div class="barber-spec">Fade · Degradado · Especialista</div>
+        <div class="barber-stars">★★★★★ 4.9 · Top Barbero</div>
+      </div>
+      <div class="barber-card">
+        <div class="barber-avatar">✂️</div>
+        <div class="barber-name">Carlos R.</div>
+        <div class="barber-spec">Corte Clásico · Navaja</div>
+        <div class="barber-stars">★★★★★ 4.8</div>
+      </div>
+      <div class="barber-card">
+        <div class="barber-avatar">🪒</div>
+        <div class="barber-name">Diego S.</div>
+        <div class="barber-spec">Barba · Cejas · Tratamientos</div>
+        <div class="barber-stars">★★★★☆ 4.7</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="testimonios" id="testimonios">
+  <div class="testimonios-inner">
+    <div class="eyebrow">Reseñas</div>
+    <h2 class="sec" style="margin-bottom:24px;">Lo que dicen nuestros clientes</h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Llevo años viniendo y nunca me han fallado. El fade queda impecable, mejor barbería de Ñuñoa sin duda."</p>
+        <div class="testi-author">Rodrigo M.</div>
+        <div class="testi-service">Fade + Barba</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Lo mejor es poder sacar hora desde el celular. Antes tenía que llamar y nunca contestaban. Ahora reservo en 2 minutos."</p>
+        <div class="testi-author">Felipe C.</div>
+        <div class="testi-service">Corte Clásico</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"El afeitado con navaja es una experiencia completa. El Miguel sabe lo que hace, siempre quedo conforme al 100%."</p>
+        <div class="testi-author">Sebastián O.</div>
+        <div class="testi-service">Afeitado con Navaja</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVA -->
+<section class="reserva" id="reservar">
+  <div class="reserva-inner">
+    <div class="eyebrow">Reserva online</div>
+    <h2 class="sec">Agenda tu hora</h2>
+
+    <div class="steps-bar">
+      <div class="step-tab active" id="tab-1">01 Servicio</div>
+      <div class="step-tab" id="tab-2">02 Barbero</div>
+      <div class="step-tab" id="tab-3">03 Fecha</div>
+      <div class="step-tab" id="tab-4">04 Confirmar</div>
+    </div>
+
+    <!-- PASO 1: SERVICIO -->
+    <div class="step-panel active" id="panel-1">
+      <div class="svc-pick-grid">
+        <div class="svc-pick" onclick="selectSvc(this,'Corte Clásico','30 min','$8.000')">
+          <div class="svc-pick-icon">✂️</div>
+          <div><div class="svc-pick-name">Corte Clásico</div><div class="svc-pick-info">30 min · Incluye lavado</div></div>
+          <div class="svc-pick-price">$8.000</div>
+        </div>
+        <div class="svc-pick" onclick="selectSvc(this,'Fade / Degradado','45 min','$12.000')">
+          <div class="svc-pick-icon">⚡</div>
+          <div><div class="svc-pick-name">Fade / Degradado</div><div class="svc-pick-info">45 min · Alta precisión</div></div>
+          <div class="svc-pick-price">$12.000</div>
+        </div>
+        <div class="svc-pick" onclick="selectSvc(this,'Barba & Perfilado','30 min','$7.000')">
+          <div class="svc-pick-icon">🪒</div>
+          <div><div class="svc-pick-name">Barba & Perfilado</div><div class="svc-pick-info">30 min · Con aceite</div></div>
+          <div class="svc-pick-price">$7.000</div>
+        </div>
+        <div class="svc-pick" onclick="selectSvc(this,'Cejas','15 min','$4.000')">
+          <div class="svc-pick-icon">✦</div>
+          <div><div class="svc-pick-name">Cejas</div><div class="svc-pick-info">15 min</div></div>
+          <div class="svc-pick-price">$4.000</div>
+        </div>
+        <div class="svc-pick" onclick="selectSvc(this,'Afeitado con Navaja','40 min','$14.000')">
+          <div class="svc-pick-icon">🗡️</div>
+          <div><div class="svc-pick-name">Afeitado con Navaja</div><div class="svc-pick-info">40 min · Ritual completo</div></div>
+          <div class="svc-pick-price">$14.000</div>
+        </div>
+        <div class="svc-pick" onclick="selectSvc(this,'Tratamiento Capilar','30 min','$10.000')">
+          <div class="svc-pick-icon">💆</div>
+          <div><div class="svc-pick-name">Tratamiento Capilar</div><div class="svc-pick-info">30 min · Hidratación</div></div>
+          <div class="svc-pick-price">$10.000</div>
+        </div>
+      </div>
+      <div class="step-nav">
+        <span style="font-family:var(--mono);font-size:11px;color:var(--gray);">1 de 4</span>
+        <button class="btn-next" onclick="goNext(1)">Siguiente →</button>
+      </div>
+    </div>
+
+    <!-- PASO 2: BARBERO -->
+    <div class="step-panel" id="panel-2">
+      <div class="barber-pick-grid">
+        <div class="barber-pick" onclick="selectBarber(this,'Miguel P.')">
+          <div class="barber-av">💈</div>
+          <div><div class="barber-pick-name">Miguel P.</div><div class="barber-pick-spec">Fade · Degradado</div><div class="barber-pick-stars">★★★★★ 4.9</div></div>
+        </div>
+        <div class="barber-pick" onclick="selectBarber(this,'Carlos R.')">
+          <div class="barber-av">✂️</div>
+          <div><div class="barber-pick-name">Carlos R.</div><div class="barber-pick-spec">Clásico · Navaja</div><div class="barber-pick-stars">★★★★★ 4.8</div></div>
+        </div>
+        <div class="barber-pick" onclick="selectBarber(this,'Diego S.')">
+          <div class="barber-av">🪒</div>
+          <div><div class="barber-pick-name">Diego S.</div><div class="barber-pick-spec">Barba · Cejas</div><div class="barber-pick-stars">★★★★☆ 4.7</div></div>
+        </div>
+        <div class="barber-pick" onclick="selectBarber(this,'Sin preferencia')">
+          <div class="barber-av" style="font-size:14px;color:var(--gray);">✦</div>
+          <div><div class="barber-pick-name">Sin preferencia</div><div class="barber-pick-spec">Disponible antes</div><div class="barber-pick-stars">Más horarios</div></div>
+        </div>
+      </div>
+      <div class="step-nav">
+        <button class="btn-back" onclick="goBack(2)">← Volver</button>
+        <span style="font-family:var(--mono);font-size:11px;color:var(--gray);">2 de 4</span>
+        <button class="btn-next" onclick="goNext(2)">Siguiente →</button>
+      </div>
+    </div>
+
+    <!-- PASO 3: FECHA -->
+    <div class="step-panel" id="panel-3">
+      <div class="cal-header">
+        <button class="cal-nav">‹</button>
+        <div class="cal-month">Abril 2026</div>
+        <button class="cal-nav">›</button>
+      </div>
+      <div class="cal-grid">
+        <div class="cal-day-head">Lu</div><div class="cal-day-head">Ma</div><div class="cal-day-head">Mi</div>
+        <div class="cal-day-head">Ju</div><div class="cal-day-head">Vi</div><div class="cal-day-head">Sá</div>
+        <div class="cal-day-head">Do</div>
+        <div class="cal-day disabled"></div><div class="cal-day disabled">1</div><div class="cal-day available" onclick="selectDay(this,'mié 2 abr')">2</div>
+        <div class="cal-day available" onclick="selectDay(this,'jue 3 abr')">3</div><div class="cal-day available today" onclick="selectDay(this,'vie 4 abr')">4</div>
+        <div class="cal-day available" onclick="selectDay(this,'sáb 5 abr')">5</div><div class="cal-day disabled">6</div>
+        <div class="cal-day available" onclick="selectDay(this,'lun 7 abr')">7</div><div class="cal-day available" onclick="selectDay(this,'mar 8 abr')">8</div>
+        <div class="cal-day available" onclick="selectDay(this,'mié 9 abr')">9</div><div class="cal-day available" onclick="selectDay(this,'jue 10 abr')">10</div>
+        <div class="cal-day available" onclick="selectDay(this,'vie 11 abr')">11</div><div class="cal-day available" onclick="selectDay(this,'sáb 12 abr')">12</div>
+        <div class="cal-day disabled">13</div>
+        <div class="cal-day available" onclick="selectDay(this,'lun 14 abr')">14</div><div class="cal-day available" onclick="selectDay(this,'mar 15 abr')">15</div>
+        <div class="cal-day available" onclick="selectDay(this,'mié 16 abr')">16</div><div class="cal-day available" onclick="selectDay(this,'jue 17 abr')">17</div>
+        <div class="cal-day available" onclick="selectDay(this,'vie 18 abr')">18</div><div class="cal-day available" onclick="selectDay(this,'sáb 19 abr')">19</div>
+        <div class="cal-day disabled">20</div>
+      </div>
+      <div style="margin-bottom:16px;font-family:var(--mono);font-size:11px;color:var(--gray);">Horarios disponibles</div>
+      <div class="hours-grid">
+        <div class="hour-btn" onclick="selectHour(this,'09:00')">09:00</div>
+        <div class="hour-btn" onclick="selectHour(this,'09:30')">09:30</div>
+        <div class="hour-btn" onclick="selectHour(this,'10:00')">10:00</div>
+        <div class="hour-btn" onclick="selectHour(this,'10:30')">10:30</div>
+        <div class="hour-btn" onclick="selectHour(this,'11:00')">11:00</div>
+        <div class="hour-btn" onclick="selectHour(this,'11:30')">11:30</div>
+        <div class="hour-btn" onclick="selectHour(this,'14:00')">14:00</div>
+        <div class="hour-btn" onclick="selectHour(this,'14:30')">14:30</div>
+        <div class="hour-btn" onclick="selectHour(this,'15:00')">15:00</div>
+        <div class="hour-btn" onclick="selectHour(this,'15:30')">15:30</div>
+        <div class="hour-btn" onclick="selectHour(this,'16:00')">16:00</div>
+        <div class="hour-btn" onclick="selectHour(this,'16:30')">16:30</div>
+        <div class="hour-btn" onclick="selectHour(this,'17:00')">17:00</div>
+        <div class="hour-btn" onclick="selectHour(this,'17:30')">17:30</div>
+        <div class="hour-btn" onclick="selectHour(this,'18:00')">18:00</div>
+        <div class="hour-btn" onclick="selectHour(this,'18:30')">18:30</div>
+      </div>
+      <div class="step-nav">
+        <button class="btn-back" onclick="goBack(3)">← Volver</button>
+        <span style="font-family:var(--mono);font-size:11px;color:var(--gray);">3 de 4</span>
+        <button class="btn-next" onclick="goNext(3)">Siguiente →</button>
+      </div>
+    </div>
+
+    <!-- PASO 4: CONFIRMAR -->
+    <div class="step-panel" id="panel-4">
+      <div class="resumen-box">
+        <div class="resumen-row"><span class="resumen-key">Servicio</span><span class="resumen-val" id="r-svc">—</span></div>
+        <div class="resumen-row"><span class="resumen-key">Barbero</span><span class="resumen-val" id="r-barber">—</span></div>
+        <div class="resumen-row"><span class="resumen-key">Fecha</span><span class="resumen-val" id="r-fecha">—</span></div>
+        <div class="resumen-row"><span class="resumen-key">Hora</span><span class="resumen-val" id="r-hora">—</span></div>
+        <div class="resumen-row"><span class="resumen-key">Duración</span><span class="resumen-val" id="r-dur">—</span></div>
+        <div class="resumen-row"><span class="resumen-key">Total</span><span class="resumen-val" id="r-price" style="color:var(--gold);font-weight:800;">—</span></div>
+      </div>
+      <div class="form-fields">
+        <div class="f-row">
+          <div class="f-field"><label>Nombre completo</label><input type="text" placeholder="Tu nombre"></div>
+          <div class="f-field"><label>Teléfono</label><input type="text" placeholder="+56 9 XXXX XXXX"></div>
+        </div>
+        <div class="f-field"><label>Correo electrónico</label><input type="email" placeholder="tu@correo.com"></div>
+        <div class="f-field"><label>Comentarios (opcional)</label><input type="text" placeholder="Alguna indicación especial..."></div>
+      </div>
+      <div class="step-nav" style="flex-direction:column;gap:12px;align-items:stretch;">
+        <button class="btn-confirm" onclick="confirmar()">Confirmar reserva →</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <button class="btn-back" onclick="goBack(4)">← Volver</button>
+          <span style="font-family:var(--mono);font-size:10px;color:var(--gray);">Pago en el local · Sin cobro anticipado</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONFIRMACIÓN -->
+    <div class="step-panel" id="panel-5">
+      <div class="confirm-box">
+        <div class="confirm-icon">✓</div>
+        <h3>¡Hora confirmada!</h3>
+        <p>Te enviamos la confirmación al correo.</p>
+        <p>Recibirás un recordatorio 24 horas antes de tu cita.</p>
+        <div class="confirm-detail">
+          <div class="confirm-row"><span class="confirm-key">Local</span><span class="confirm-val">Team Barber® · Ñuñoa</span></div>
+          <div class="confirm-row"><span class="confirm-key">Servicio</span><span class="confirm-val" id="c-svc">—</span></div>
+          <div class="confirm-row"><span class="confirm-key">Barbero</span><span class="confirm-val" id="c-barber">—</span></div>
+          <div class="confirm-row"><span class="confirm-key">Fecha y hora</span><span class="confirm-val" id="c-fecha">—</span></div>
+          <div class="confirm-row"><span class="confirm-key">Total</span><span class="confirm-val" style="color:var(--gold);font-weight:800;" id="c-price">—</span></div>
+        </div>
+        <div class="confirm-note">
+          <strong>📧 Confirmación enviada</strong><br>Recibirás un correo con los detalles de tu reserva y un recordatorio automático 24 horas antes.<br><br>
+          <strong>⭐ Reseña post-servicio</strong><br>Después de tu cita te enviaremos un WhatsApp automático para valorar tu experiencia en Google.
+        </div>
+        <button class="btn-nueva" onclick="nuevaReserva()">Hacer otra reserva</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- UBICACIÓN -->
+<section class="ubicacion" id="ubicacion">
+  <div class="ubicacion-inner">
+    <div class="ubi-info">
+      <div class="eyebrow">Ubicación</div>
+      <h2 class="sec">Nos encuentras en Ñuñoa</h2>
+      <p>Estamos en pleno corazón de Ñuñoa, accesible en metro y micro desde toda la ciudad.</p>
+      <div class="ubi-items">
+        <div class="ubi-item">
+          <div class="ubi-ic">📍</div>
+          <div><div class="ubi-key">Dirección</div><div class="ubi-val">Irarrázaval 062, Ñuñoa · Santiago</div></div>
+        </div>
+        <div class="ubi-item">
+          <div class="ubi-ic">🕐</div>
+          <div><div class="ubi-key">Horario</div><div class="ubi-val">Lun–Vie: 09:00–20:00 · Sáb: 09:00–18:00</div></div>
+        </div>
+        <div class="ubi-item">
+          <div class="ubi-ic">🚇</div>
+          <div><div class="ubi-key">Metro</div><div class="ubi-val">Ñuñoa (L3) · 5 min caminando</div></div>
+        </div>
+        <div class="ubi-item">
+          <div class="ubi-ic">💬</div>
+          <div><div class="ubi-key">WhatsApp</div><div class="ubi-val">+56 9 2321 0826</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="map-placeholder">
+      <span>📍</span>
+      <p>Irarrázaval 062<br>Ñuñoa, Santiago</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <div class="footer-logo">TB</div>
+    <div class="footer-name">TEAM <em>BARBER</em><sup style="font-size:7px;color:rgba(201,169,110,0.4)">®</sup></div>
+  </div>
+  <p>Ñuñoa, Santiago · Desde 2019</p>
+  <div class="wapi-credit">Sistema de reservas por <a href="#">Wapi</a> · <a href="#">¿Quieres esto para tu negocio?</a></div>
+</footer>
+
+<script>
+var sel = { svc: '', dur: '', price: '', barber: '', day: '', hour: '' };
+
+function selectSvc(el, name, dur, price) {
+  document.querySelectorAll('.svc-pick').forEach(function(e) { e.classList.remove('selected'); });
+  el.classList.add('selected');
+  sel.svc = name; sel.dur = dur; sel.price = price;
+}
+
+function selectBarber(el, name) {
+  document.querySelectorAll('.barber-pick').forEach(function(e) { e.classList.remove('selected'); });
+  el.classList.add('selected');
+  sel.barber = name;
+}
+
+function selectDay(el, day) {
+  document.querySelectorAll('.cal-day').forEach(function(e) { e.classList.remove('selected'); });
+  el.classList.add('selected');
+  sel.day = day;
+}
+
+function selectHour(el, hour) {
+  document.querySelectorAll('.hour-btn').forEach(function(e) { e.classList.remove('selected'); });
+  el.classList.add('selected');
+  sel.hour = hour;
+}
+
+function goNext(from) {
+  document.getElementById('panel-' + from).classList.remove('active');
+  document.getElementById('panel-' + (from + 1)).classList.add('active');
+  document.getElementById('tab-' + from).classList.remove('active');
+  document.getElementById('tab-' + from).classList.add('done');
+  if (from + 1 <= 4) document.getElementById('tab-' + (from + 1)).classList.add('active');
+  if (from === 3) {
+    document.getElementById('r-svc').textContent = sel.svc || '—';
+    document.getElementById('r-barber').textContent = sel.barber || '—';
+    document.getElementById('r-fecha').textContent = sel.day || '—';
+    document.getElementById('r-hora').textContent = sel.hour || '—';
+    document.getElementById('r-dur').textContent = sel.dur || '—';
+    document.getElementById('r-price').textContent = sel.price || '—';
+  }
+  window.scrollTo({ top: document.getElementById('reservar').offsetTop - 70, behavior: 'smooth' });
+}
+
+function goBack(from) {
+  document.getElementById('panel-' + from).classList.remove('active');
+  document.getElementById('panel-' + (from - 1)).classList.add('active');
+  document.getElementById('tab-' + (from - 1)).classList.remove('done');
+  document.getElementById('tab-' + (from - 1)).classList.add('active');
+  if (from <= 4) document.getElementById('tab-' + from).classList.remove('active');
+  window.scrollTo({ top: document.getElementById('reservar').offsetTop - 70, behavior: 'smooth' });
+}
+
+function confirmar() {
+  document.getElementById('c-svc').textContent = sel.svc + ' · ' + sel.dur;
+  document.getElementById('c-barber').textContent = sel.barber;
+  document.getElementById('c-fecha').textContent = sel.day + ' · ' + sel.hour + ' hrs';
+  document.getElementById('c-price').textContent = sel.price + ' · Pago en el local';
+  document.getElementById('panel-4').classList.remove('active');
+  document.getElementById('panel-5').classList.add('active');
+  window.scrollTo({ top: document.getElementById('reservar').offsetTop - 70, behavior: 'smooth' });
+}
+
+function nuevaReserva() {
+  document.getElementById('panel-5').classList.remove('active');
+  document.getElementById('panel-1').classList.add('active');
+  document.querySelectorAll('.step-tab').forEach(function(t, i) {
+    t.classList.remove('active', 'done');
+    if (i === 0) t.classList.add('active');
+  });
+  document.querySelectorAll('.svc-pick, .barber-pick, .cal-day, .hour-btn').forEach(function(e) {
+    e.classList.remove('selected');
+  });
+  sel = { svc: '', dur: '', price: '', barber: '', day: '', hour: '' };
+  window.scrollTo({ top: document.getElementById('reservar').offsetTop - 70, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
